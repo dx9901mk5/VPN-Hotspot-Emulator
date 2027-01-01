@@ -1,6 +1,6 @@
 # VPN模擬熱點｜VPN Hotspot Emulator
 
-[中文](#中文)｜[English](#english)　　**[下載 APK / Download](https://github.com/dx9901mk5/VPN-Hotspot-Emulator/releases/latest)**
+[中文](#中文)｜[English](#english)　　**[下載 / Download](https://github.com/dx9901mk5/VPN-Hotspot-Emulator/releases/latest)**
 
 ![中文畫面](images/zh.png)
 
@@ -24,6 +24,20 @@
 2. 有網路的那台選「分享網路」→「開始分享」，畫面會出現配對碼。
 3. 另一台選「接收網路」，輸入配對碼，再到分享的那台按「同意」。
 
+### Windows 電腦版（測試版，還沒實測）
+> **還沒有在實際的電腦和手機之間測過**：連上手機的 Wi-Fi、建立虛擬網路卡、整台電腦經手機上網，都還沒驗證。目前只測過配對和資料轉送的部分。請先存好手上的工作再試。
+
+![Windows 畫面](images/windows-zh.png)
+
+讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.1.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
+
+- 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
+- 連線時，電腦的 Wi-Fi 會改連手機，所有程式都經由手機上網；中斷連線後會接回原本的 Wi-Fi。
+- 有新版時只會提示，要自己下載。
+- 內含 WireGuard 的 [Wintun](https://www.wintun.net/) 驅動程式（`wintun.dll`，原廠簽章版）。
+
 ### 限制
 - Android 10 以上，兩台都要支援 Wi-Fi 直連。
 - Android 一次只能開一個 VPN：接收的那台不能同時開擋廣告或 Tailscale 的 VPN。
@@ -35,7 +49,7 @@
 ### 隱私
 App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝置裡並加密。唯一會主動連的網站是 GitHub，用來檢查更新。
 
-這裡只提供說明與安裝檔，沒有公開原始碼。
+這裡只提供說明與程式檔，沒有公開原始碼。
 
 ---
 
@@ -61,6 +75,20 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 2. On the device with internet, choose "Share internet", then "Start sharing". A pairing code appears.
 3. On the other device, choose "Receive internet", enter the code, then tap "Allow" on the sharing device.
 
+### Windows version (test version, not yet tried in real use)
+> **Not yet tested between a real computer and a phone**: joining the phone's Wi-Fi, creating the virtual network adapter and running the whole computer through the phone are all unverified. Only pairing and data forwarding have been tested. Please save your work before trying it.
+
+![Windows screen](images/windows-en.png)
+
+Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.1.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
+
+- Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
+- While connected, the computer's Wi-Fi switches to the phone and all programs go through it. After disconnecting, it returns to the previous Wi-Fi.
+- New versions are announced, but you download them yourself.
+- Includes the [Wintun](https://www.wintun.net/) driver by WireGuard (`wintun.dll`, signed by its maker).
+
 ### Limits
 - Android 10 or newer. Both devices need Wi-Fi Direct.
 - Android allows one VPN at a time, so the receiving device cannot run an ad-blocking VPN or Tailscale at the same time.
@@ -72,4 +100,4 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ### Privacy
 The app has no server of its own and collects nothing. Pairings are stored only on the two devices, encrypted. The only site it contacts by itself is GitHub, to check for updates.
 
-This repository holds the description and the APK only. The source code is not published.
+This repository holds the description and the program files only. The source code is not published.
