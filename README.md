@@ -8,7 +8,7 @@
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.1 是第一個測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有測完**，不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.2 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有測完**，不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
 - 選「分享網路」或「接收網路」，輸入一次 12 碼配對碼，之後自動連上。
@@ -16,6 +16,10 @@
 - 支援 TCP 與 UDP（語音通話、遊戲）。
 - 分享的那台可以同時開其他 VPN（例如擋廣告、Tailscale），連上的裝置也會經過它；不想經過可以在設定略過。
 - 接收的那台自己有 Wi-Fi 網路時，先用自己的，沒有時自動切換。
+- 內建測速：兩台之間的速度與延遲、經過分享端上網的速度；分享的那台會顯示發送量。
+- 顯示目前的 Wi-Fi 頻段、MHz、頻道與理論最高速率。Android 17 以前系統不提供頻寬，畫面會註明是估算值。
+- 手機、平板、摺疊機都能用，寬螢幕自動分成左右兩欄。
+- 「回報問題」會打開 Gmail，寄出前可以先看內容。
 - 自動檢查更新；有 Shizuku 授權時，更新可以靜默安裝。
 - 介面：繁體中文、英文、簡體中文。
 
@@ -30,12 +34,13 @@
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.1.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.2.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
 - 連線時，電腦的 Wi-Fi 會改連手機，所有程式都經由手機上網；中斷連線後會接回原本的 Wi-Fi。
-- 有新版時只會提示，要自己下載。
+- 會自動檢查更新，按一下就更新並重新開啟（更新檔要通過簽章檢查）。0.1 沒有這個功能，要自己下載 0.2。
+- 可以測速，也會顯示 Wi-Fi 頻道、頻寬、理論最高速率與目前連線速率。
 - 內含 WireGuard 的 [Wintun](https://www.wintun.net/) 驅動程式（`wintun.dll`，原廠簽章版）。
 
 ### 限制
@@ -47,7 +52,7 @@
 - 流量算在分享的那台的電信方案，請遵守電信業者的規定。
 
 ### 隱私
-App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝置裡並加密。唯一會主動連的網站是 GitHub，用來檢查更新。
+App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝置裡並加密。會主動連的網站只有 GitHub，用來檢查更新。按「測上網速度」時會連到 speed.cloudflare.com，最多約用 200 MB。問題紀錄只存在裝置裡，你自己寄出才會離開；紀錄不含配對碼、金鑰，也不含連過哪些網站。
 
 這裡只提供說明與程式檔，沒有公開原始碼。
 
@@ -59,7 +64,7 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.1 is the first test version. Pairing, browsing and call-type traffic were tested on emulators. **Wi-Fi Direct between two physical devices has not been fully tested yet** and may differ between brands. Please report your model and Android version in Issues.
+> **Status**: 0.2 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **Wi-Fi Direct between two physical devices has not been fully tested yet** and may differ between brands. Please report your model and Android version in Issues.
 
 ### Features
 - Choose "Share internet" or "Receive internet" and enter a 12-character pairing code once. Devices then connect by themselves.
@@ -67,6 +72,10 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 - TCP and UDP (voice calls, games).
 - The sharing device can keep another VPN on, such as an ad blocker or Tailscale. Connected devices go through it too, or bypass it if you choose so.
 - When the receiving device has its own working Wi-Fi, that is used first. It switches over when that is gone.
+- Built-in speed test: speed and delay between the two devices, and the internet speed through the sharing device. The sharing device shows how much it sends.
+- Shows the current Wi-Fi band, MHz, channel and the highest speed in theory. Before Android 17 the system does not tell the channel width, so the app marks the figure as an estimate.
+- Works on phones, tablets and foldables. Wide screens get two columns.
+- "Report a problem" opens Gmail. You can read everything before sending.
 - Checks for updates. With Shizuku allowed, updates install silently.
 - Languages: Traditional Chinese, English, Simplified Chinese.
 
@@ -81,12 +90,13 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.1.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.2.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
 - While connected, the computer's Wi-Fi switches to the phone and all programs go through it. After disconnecting, it returns to the previous Wi-Fi.
-- New versions are announced, but you download them yourself.
+- It checks for updates. One click updates and reopens it, after the file passes a signature check. Version 0.1 cannot do this, so please download 0.2 yourself.
+- It has the speed test too, and shows the Wi-Fi channel, width, highest speed in theory and current link speed.
 - Includes the [Wintun](https://www.wintun.net/) driver by WireGuard (`wintun.dll`, signed by its maker).
 
 ### Limits
@@ -98,6 +108,6 @@ Lets a Windows computer use the internet of a phone that is sharing with the sam
 - Traffic counts towards the sharing device's mobile plan. Please follow your carrier's terms.
 
 ### Privacy
-The app has no server of its own and collects nothing. Pairings are stored only on the two devices, encrypted. The only site it contacts by itself is GitHub, to check for updates.
+The app has no server of its own and collects nothing. Pairings are stored only on the two devices, encrypted. The only site it contacts by itself is GitHub, to check for updates. "Test the internet" connects to speed.cloudflare.com and uses up to about 200 MB. The problem log stays on the device unless you send it yourself. It has no pairing codes, keys or visited sites.
 
 This repository holds the description and the program files only. The source code is not published.
