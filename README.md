@@ -8,7 +8,7 @@
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.2 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有測完**，不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.3 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有測完**，不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
 - 選「分享網路」或「接收網路」，輸入一次 12 碼配對碼，之後自動連上。
@@ -34,12 +34,12 @@
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.2.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.3.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
 - 連線時，電腦的 Wi-Fi 會改連手機，所有程式都經由手機上網；中斷連線後會接回原本的 Wi-Fi。
-- 會自動檢查更新，按一下就更新並重新開啟（更新檔要通過簽章檢查）。0.1 沒有這個功能，要自己下載 0.2。
+- 會自動檢查更新，按一下就更新並重新開啟（更新檔要通過簽章檢查）。0.1 沒有這個功能，要自己下載新版。
 - 可以測速，也會顯示 Wi-Fi 頻道、頻寬、理論最高速率與目前連線速率。
 - 內含 WireGuard 的 [Wintun](https://www.wintun.net/) 驅動程式（`wintun.dll`，原廠簽章版）。
 
@@ -64,7 +64,7 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.2 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **Wi-Fi Direct between two physical devices has not been fully tested yet** and may differ between brands. Please report your model and Android version in Issues.
+> **Status**: 0.3 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **Wi-Fi Direct between two physical devices has not been fully tested yet** and may differ between brands. Please report your model and Android version in Issues.
 
 ### Features
 - Choose "Share internet" or "Receive internet" and enter a 12-character pairing code once. Devices then connect by themselves.
@@ -90,12 +90,12 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.2.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.3.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
 - While connected, the computer's Wi-Fi switches to the phone and all programs go through it. After disconnecting, it returns to the previous Wi-Fi.
-- It checks for updates. One click updates and reopens it, after the file passes a signature check. Version 0.1 cannot do this, so please download 0.2 yourself.
+- It checks for updates. One click updates and reopens it, after the file passes a signature check. Version 0.1 cannot do this, so please download the new version yourself.
 - It has the speed test too, and shows the Wi-Fi channel, width, highest speed in theory and current link speed.
 - Includes the [Wintun](https://www.wintun.net/) driver by WireGuard (`wintun.dll`, signed by its maker).
 
