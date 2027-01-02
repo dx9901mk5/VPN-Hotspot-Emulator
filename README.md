@@ -8,10 +8,10 @@
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.3 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有測完**，不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.4 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有確認連得上**（0.3 實測時沒有連上，0.4 修正了找到的一個原因），不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
-- 選「分享網路」或「接收網路」，輸入一次 12 碼配對碼，之後自動連上。
+- 選「分享網路」或「接收網路」，掃描 QR code 或輸入一次 12 碼配對碼，之後自動連上。
 - 一台可以同時分享給多台，每台第一次都要你按同意；可以各自暫停、改名、移除。
 - 支援 TCP 與 UDP（語音通話、遊戲）。
 - 分享的那台可以同時開其他 VPN（例如擋廣告、Tailscale），連上的裝置也會經過它；不想經過可以在設定略過。
@@ -25,8 +25,9 @@
 
 ### 怎麼用
 1. 兩台都安裝，都打開 Wi-Fi。
-2. 有網路的那台選「分享網路」→「開始分享」，畫面會出現配對碼。
-3. 另一台選「接收網路」，輸入配對碼，再到分享的那台按「同意」。
+2. 有網路的那台選「分享網路」→「開始分享」，畫面會出現配對碼和 QR code。
+3. 另一台選「接收網路」，按「掃描 QR code」或輸入配對碼，再到分享的那台按「同意」。
+4. 也可以反過來：接收的那台按「顯示 QR code」，用分享的那台掃描。兩台都要 0.4 以上。
 
 ### Windows 電腦版（測試版，還沒實測）
 > **還沒有在實際的電腦和手機之間測過**：連上手機的 Wi-Fi、建立虛擬網路卡、整台電腦經手機上網，都還沒驗證。目前只測過配對和資料轉送的部分。請先存好手上的工作再試。
@@ -34,7 +35,7 @@
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.3.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.4.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
@@ -52,7 +53,7 @@
 - 流量算在分享的那台的電信方案，請遵守電信業者的規定。
 
 ### 隱私
-App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝置裡並加密。會主動連的網站只有 GitHub，用來檢查更新。按「測上網速度」時會連到 speed.cloudflare.com，最多約用 200 MB。問題紀錄只存在裝置裡，你自己寄出才會離開；紀錄不含配對碼、金鑰，也不含連過哪些網站。
+App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝置裡並加密。會主動連的網站只有 GitHub，用來檢查更新。按「測上網速度」時會連到 speed.cloudflare.com，最多約用 200 MB。問題紀錄只存在裝置裡，你自己寄出才會離開；紀錄不含配對碼、金鑰，也不含連過哪些網站。相機只在掃描 QR code 時使用，畫面不存檔、不外傳。
 
 這裡只提供說明與程式檔，沒有公開原始碼。
 
@@ -64,10 +65,10 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.3 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **Wi-Fi Direct between two physical devices has not been fully tested yet** and may differ between brands. Please report your model and Android version in Issues.
+> **Status**: 0.4 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **A Wi-Fi Direct connection between two physical devices has not been confirmed yet** (0.3 failed to connect; 0.4 fixes one cause we found). Results may differ between brands. Please report your model and Android version in Issues.
 
 ### Features
-- Choose "Share internet" or "Receive internet" and enter a 12-character pairing code once. Devices then connect by themselves.
+- Choose "Share internet" or "Receive internet" and scan a QR code or enter a 12-character pairing code once. Devices then connect by themselves.
 - One device can share with several. Each needs your approval the first time, and can be paused, renamed or removed on its own.
 - TCP and UDP (voice calls, games).
 - The sharing device can keep another VPN on, such as an ad blocker or Tailscale. Connected devices go through it too, or bypass it if you choose so.
@@ -81,8 +82,9 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 
 ### How to use
 1. Install the app on both devices and turn Wi-Fi on.
-2. On the device with internet, choose "Share internet", then "Start sharing". A pairing code appears.
-3. On the other device, choose "Receive internet", enter the code, then tap "Allow" on the sharing device.
+2. On the device with internet, choose "Share internet", then "Start sharing". A pairing code and a QR code appear.
+3. On the other device, choose "Receive internet", tap "Scan QR code" or enter the code, then tap "Allow" on the sharing device.
+4. It also works the other way round: tap "Show QR code" on the receiving device and scan it with the sharing one. Both need 0.4 or newer.
 
 ### Windows version (test version, not yet tried in real use)
 > **Not yet tested between a real computer and a phone**: joining the phone's Wi-Fi, creating the virtual network adapter and running the whole computer through the phone are all unverified. Only pairing and data forwarding have been tested. Please save your work before trying it.
@@ -90,7 +92,7 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.3.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.4.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
@@ -108,6 +110,6 @@ Lets a Windows computer use the internet of a phone that is sharing with the sam
 - Traffic counts towards the sharing device's mobile plan. Please follow your carrier's terms.
 
 ### Privacy
-The app has no server of its own and collects nothing. Pairings are stored only on the two devices, encrypted. The only site it contacts by itself is GitHub, to check for updates. "Test the internet" connects to speed.cloudflare.com and uses up to about 200 MB. The problem log stays on the device unless you send it yourself. It has no pairing codes, keys or visited sites.
+The app has no server of its own and collects nothing. Pairings are stored only on the two devices, encrypted. The only site it contacts by itself is GitHub, to check for updates. "Test the internet" connects to speed.cloudflare.com and uses up to about 200 MB. The problem log stays on the device unless you send it yourself. It has no pairing codes, keys or visited sites. The camera is used only to scan QR codes; pictures are not saved or sent.
 
 This repository holds the description and the program files only. The source code is not published.
