@@ -4,11 +4,13 @@
 
 ![中文畫面](images/zh.png)
 
+（截圖是舊版介面，0.5 已改成四個分頁。）
+
 ## 中文
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.4 是測試版。配對、上網與通話類連線已在模擬器上測過；**兩台實體裝置之間的 Wi-Fi 直連還沒有確認連得上**（0.3 實測時沒有連上，0.4 修正了找到的一個原因），不同廠牌可能有差異。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.5 是測試版。兩台實體裝置（vivo 摺疊手機分享、iQOO 平板接收）已用開發版連線成功，上網下載約 116 Mbps、上傳約 65 Mbps。0.5 的新介面還沒有在實體裝置上確認，其他廠牌、多台同時連線與語音通話也還沒測。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
 - 選「分享網路」或「接收網路」，掃描 QR code 或輸入一次 12 碼配對碼，之後自動連上。
@@ -24,7 +26,7 @@
 - 介面：繁體中文、英文、簡體中文。
 
 ### 怎麼用
-1. 兩台都安裝，都打開 Wi-Fi。
+1. 兩台都安裝，都打開 Wi-Fi 開關。分享的那台不必連上任何 Wi-Fi。
 2. 有網路的那台選「分享網路」→「開始分享」，畫面會出現配對碼和 QR code。
 3. 另一台選「接收網路」，按「掃描 QR code」或輸入配對碼，再到分享的那台按「同意」。
 4. 也可以反過來：接收的那台按「顯示 QR code」，用分享的那台掃描。兩台都要 0.4 以上。
@@ -35,7 +37,7 @@
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.4.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.5.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
@@ -46,6 +48,7 @@
 
 ### 限制
 - Android 10 以上，兩台都要支援 Wi-Fi 直連。
+- vivo／iQOO 關螢幕或切換 App 後會斷線時：設定 → 應用程式 → VPN模擬熱點 → 電量 → 背景耗電管理，選「允許背景高耗電」。
 - Android 一次只能開一個 VPN：接收的那台不能同時開擋廣告或 Tailscale 的 VPN。
 - 只支援 IPv4；ping 不會有回應；網頁的 QUIC（UDP 443）會改走 TCP。
 - 分享的那台若開了 VPN 的「封鎖未使用 VPN 的連線」，其他裝置可能連不上。
@@ -63,9 +66,11 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 ![English screens](images/en.png)
 
+(Screenshots show the old look. Version 0.5 has four tabs.)
+
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.4 is a test version. Pairing, browsing and call-type traffic were tested on emulators. **A Wi-Fi Direct connection between two physical devices has not been confirmed yet** (0.3 failed to connect; 0.4 fixes one cause we found). Results may differ between brands. Please report your model and Android version in Issues.
+> **Status**: 0.5 is a test version. A development build connected successfully between two physical devices (a vivo foldable sharing, an iQOO tablet receiving), with about 116 Mbps down and 65 Mbps up. The new look in 0.5 has not been checked on physical devices yet, and other brands, several devices at once and voice calls are untested. Please report your model and Android version in Issues.
 
 ### Features
 - Choose "Share internet" or "Receive internet" and scan a QR code or enter a 12-character pairing code once. Devices then connect by themselves.
@@ -81,7 +86,7 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 - Languages: Traditional Chinese, English, Simplified Chinese.
 
 ### How to use
-1. Install the app on both devices and turn Wi-Fi on.
+1. Install the app on both devices and turn Wi-Fi on. The sharing device does not have to join any network.
 2. On the device with internet, choose "Share internet", then "Start sharing". A pairing code and a QR code appear.
 3. On the other device, choose "Receive internet", tap "Scan QR code" or enter the code, then tap "Allow" on the sharing device.
 4. It also works the other way round: tap "Show QR code" on the receiving device and scan it with the sharing one. Both need 0.4 or newer.
@@ -92,7 +97,7 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.4.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.5.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
@@ -103,6 +108,7 @@ Lets a Windows computer use the internet of a phone that is sharing with the sam
 
 ### Limits
 - Android 10 or newer. Both devices need Wi-Fi Direct.
+- On vivo / iQOO, if it disconnects with the screen off or in another app: Settings → Apps → VPN Hotspot Emulator → Battery → background power management, then allow high background power use.
 - Android allows one VPN at a time, so the receiving device cannot run an ad-blocking VPN or Tailscale at the same time.
 - IPv4 only. Ping gets no answer. QUIC for web pages (UDP 443) falls back to TCP.
 - If "Block connections without VPN" is on at the sharing device, others may be unable to connect.
