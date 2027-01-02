@@ -10,7 +10,7 @@
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.8 是測試版。兩台實體裝置（vivo 摺疊手機分享、iQOO 平板接收）已用開發版連線成功，上網下載約 116 Mbps、上傳約 65 Mbps。LINE 可以通話但延遲偏高，Speedtest App 不能用，原因還在查。iQOO 平板的 Google 相簿不備份，原因是系統把這條網路當成計量網路；0.8 新增「當成不計量網路」來處理，只在模擬器確認過，還沒有在實體裝置上確認。QR code 掃描在實體裝置上可以使用。其他廠牌與多台同時連線也還沒測。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.8 是測試版。兩台實體裝置（vivo 摺疊手機分享、iQOO 平板接收）已用開發版連線成功，上網下載約 116 Mbps、上傳約 65 Mbps。LINE 可以通話但延遲偏高，Speedtest App 不能用，原因還在查。iQOO 平板原本不能用 Google 相簿，因為系統把這條網路當成計量網路；0.8 打開「當成不計量網路」後，使用者確認可以用了。QR code 掃描在實體裝置上可以使用。其他廠牌與多台同時連線也還沒測。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
 - 選「分享網路」或「接收網路」，掃描 QR code 或輸入一次 12 碼配對碼，之後自動連上。
@@ -72,7 +72,7 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.8 is a test version. A development build connected successfully between two physical devices (a vivo foldable sharing, an iQOO tablet receiving), with about 116 Mbps down and 65 Mbps up. LINE calls work but with high delay, and the Speedtest app does not work; both are being looked into. Google Photos does not back up on the iQOO tablet because the system treats this network as metered. 0.8 adds "Treat as unmetered" for this; it has been checked on an emulator only, not on physical devices yet. QR scanning works on physical devices. Other brands and several devices at once are untested. Please report your model and Android version in Issues.
+> **Status**: 0.8 is a test version. A development build connected successfully between two physical devices (a vivo foldable sharing, an iQOO tablet receiving), with about 116 Mbps down and 65 Mbps up. LINE calls work but with high delay, and the Speedtest app does not work; both are being looked into. Google Photos did not work on the iQOO tablet because the system treats this network as metered. With "Treat as unmetered" on in 0.8, a user confirmed that it works. QR scanning works on physical devices. Other brands and several devices at once are untested. Please report your model and Android version in Issues.
 
 ### Features
 - Choose "Share internet" or "Receive internet" and scan a QR code or enter a 12-character pairing code once. Devices then connect by themselves.
