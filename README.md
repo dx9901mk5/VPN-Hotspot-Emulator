@@ -43,13 +43,13 @@
 3. 另一台選「接收網路」，按「掃描 QR code」或輸入配對碼，再到分享的那台按「同意」。
 4. 也可以反過來：接收的那台按「顯示 QR code」，用分享的那台掃描。兩台都要 0.4 以上。
 
-### Windows 電腦版（測試版，還沒實測）
-> **還沒有在實際的電腦和手機之間測過**：連上手機的 Wi-Fi、建立虛擬網路卡、整台電腦經手機上網，都還沒驗證。目前只測過配對和資料轉送的部分。請先存好手上的工作再試。
+### Windows 電腦版（測試版，還沒和手機實測）
+> **還沒有和手機實際連線測過。** 0.9.1 在一台 Windows 11 電腦上測過虛擬網路卡、查網址、開網頁、下載、結束後恢復網路，以及找不到手機時接回原本的 Wi-Fi。連上手機的 Wi-Fi、讓整台電腦經手機上網還沒驗證。請先存好手上的工作再試；連不上請按「回報問題」，紀錄會附上失敗原因。
 
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.9.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.9.1.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
@@ -115,13 +115,13 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 3. On the other device, choose "Receive internet", tap "Scan QR code" or enter the code, then tap "Allow" on the sharing device.
 4. It also works the other way round: tap "Show QR code" on the receiving device and scan it with the sharing one. Both need 0.4 or newer.
 
-### Windows version (test version, not yet tried in real use)
-> **Not yet tested between a real computer and a phone**: joining the phone's Wi-Fi, creating the virtual network adapter and running the whole computer through the phone are all unverified. Only pairing and data forwarding have been tested. Please save your work before trying it.
+### Windows version (test version, not yet tried with a phone)
+> **Not yet tested with a real phone.** On one Windows 11 computer, 0.9.1 passed checks of the virtual network adapter, name lookup, web pages, downloads, restoring the network afterwards, and returning to the previous Wi-Fi when no phone is found. Joining the phone's Wi-Fi and running the whole computer through the phone are unverified. Please save your work before trying it. If it does not connect, use "Report a problem"; the log includes the reason.
 
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.9.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.9.1.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
