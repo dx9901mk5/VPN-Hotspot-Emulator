@@ -10,7 +10,7 @@
 
 用 Wi-Fi 直連（Wi-Fi Direct）把一台 Android 裝置的網路分給其他裝置，不必開手機熱點，也不需要 root。接收的那台用本機 VPN 收下所有 App 的連線，再交給分享的那台送出去。
 
-> **目前狀態**：0.6 是測試版。兩台實體裝置（vivo 摺疊手機分享、iQOO 平板接收）已用開發版連線成功，上網下載約 116 Mbps、上傳約 65 Mbps。LINE 可以通話但延遲偏高，Speedtest App 不能用，原因還在查。新介面與 0.6 的「讓 App 認得為 Wi-Fi」還沒有在實體裝置上確認，其他廠牌與多台同時連線也還沒測。遇到問題請在 Issues 回報機型與 Android 版本。
+> **目前狀態**：0.7 是測試版。兩台實體裝置（vivo 摺疊手機分享、iQOO 平板接收）已用開發版連線成功，上網下載約 116 Mbps、上傳約 65 Mbps。LINE 可以通話但延遲偏高，Speedtest App 不能用，原因還在查。開啟「讓 App 認得為 Wi-Fi」後，iQOO 平板的 Google 相簿仍不能用，測速的下載也失敗，還沒解決，建議先關閉。0.7 的 QR code 掃描改善還沒有在實體裝置上確認，其他廠牌與多台同時連線也還沒測。遇到問題請在 Issues 回報機型與 Android 版本。
 
 ### 功能
 - 選「分享網路」或「接收網路」，掃描 QR code 或輸入一次 12 碼配對碼，之後自動連上。
@@ -18,7 +18,7 @@
 - 支援 TCP 與 UDP（語音通話、遊戲）。
 - 分享的那台可以同時開其他 VPN（例如擋廣告、Tailscale），連上的裝置也會經過它；不想經過可以在設定略過。
 - 接收的那台自己有 Wi-Fi 網路時，先用自己的，沒有時自動切換。
-- 可選「讓 App 認得為 Wi-Fi」（接收端，0.6 起，預設關閉）：給只在 Wi-Fi 下才運作的 App 用，例如相簿備份。備份和更新也會用掉分享端的流量。
+- 可選「讓 App 認得為 Wi-Fi」（接收端，0.6 起，預設關閉）：給只在 Wi-Fi 下才運作的 App 用，例如相簿備份。目前在測試的平板上還沒有效果。備份和更新也會用掉分享端的流量。
 - 內建測速：兩台之間的速度與延遲、經過分享端上網的速度；分享的那台會顯示發送量。
 - 顯示目前的 Wi-Fi 頻段、MHz、頻道與理論最高速率。Android 17 以前系統不提供頻寬，畫面會註明是估算值。
 - 手機、平板、摺疊機都能用，寬螢幕自動分成左右兩欄。
@@ -38,7 +38,7 @@
 ![Windows 畫面](images/windows-zh.png)
 
 讓 Windows 電腦用手機分享的網路，手機端用同一個 Android App。
-1. 下載 `VPN-Hotspot-Emulator-Windows-v0.6.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
+1. 下載 `VPN-Hotspot-Emulator-Windows-v0.7.exe`，不必安裝，直接開啟。需要 64 位元的 Windows 10 或 11，以及可用的 Wi-Fi。
 2. 手機選「分享網路」→「開始分享」，在電腦輸入配對碼，再到手機按「同意」。
 
 - 建立虛擬網路卡需要系統管理員權限。程式沒有數位簽章，Windows 可能會跳出警告。
@@ -71,7 +71,7 @@ App 沒有自己的伺服器，不收集資料。配對紀錄只存在兩台裝�
 
 Shares one Android device's internet with others over Wi-Fi Direct, without turning on the phone's hotspot and without root. The receiving device uses a local VPN to collect the connections of all its apps and hands them to the sharing device.
 
-> **Status**: 0.6 is a test version. A development build connected successfully between two physical devices (a vivo foldable sharing, an iQOO tablet receiving), with about 116 Mbps down and 65 Mbps up. LINE calls work but with high delay, and the Speedtest app does not work; both are being looked into. The new look and "Let apps see it as Wi-Fi" in 0.6 have not been checked on physical devices yet. Other brands and several devices at once are untested. Please report your model and Android version in Issues.
+> **Status**: 0.7 is a test version. A development build connected successfully between two physical devices (a vivo foldable sharing, an iQOO tablet receiving), with about 116 Mbps down and 65 Mbps up. LINE calls work but with high delay, and the Speedtest app does not work; both are being looked into. With "Let apps see it as Wi-Fi" on, Google Photos still does not work on the iQOO tablet and the download speed test fails. This is not solved yet, so leave it off for now. The QR scanning improvements in 0.7 have not been checked on physical devices yet. Other brands and several devices at once are untested. Please report your model and Android version in Issues.
 
 ### Features
 - Choose "Share internet" or "Receive internet" and scan a QR code or enter a 12-character pairing code once. Devices then connect by themselves.
@@ -79,7 +79,7 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 - TCP and UDP (voice calls, games).
 - The sharing device can keep another VPN on, such as an ad blocker or Tailscale. Connected devices go through it too, or bypass it if you choose so.
 - When the receiving device has its own working Wi-Fi, that is used first. It switches over when that is gone.
-- Optional "Let apps see it as Wi-Fi" (receiving device, from 0.6, off by default): for apps that only work on Wi-Fi, such as photo backup. Backups and updates then use the sharing device's data too.
+- Optional "Let apps see it as Wi-Fi" (receiving device, from 0.6, off by default): for apps that only work on Wi-Fi, such as photo backup. It does not work yet on the tablet we tested. Backups and updates then use the sharing device's data too.
 - Built-in speed test: speed and delay between the two devices, and the internet speed through the sharing device. The sharing device shows how much it sends.
 - Shows the current Wi-Fi band, MHz, channel and the highest speed in theory. Before Android 17 the system does not tell the channel width, so the app marks the figure as an estimate.
 - Works on phones, tablets and foldables. Wide screens get two columns.
@@ -99,7 +99,7 @@ Shares one Android device's internet with others over Wi-Fi Direct, without turn
 ![Windows screen](images/windows-en.png)
 
 Lets a Windows computer use the internet of a phone that is sharing with the same Android app.
-1. Download `VPN-Hotspot-Emulator-Windows-v0.6.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
+1. Download `VPN-Hotspot-Emulator-Windows-v0.7.exe` and open it. There is nothing to install. It needs 64-bit Windows 10 or 11 and working Wi-Fi.
 2. On the phone, choose "Share internet", then "Start sharing". Enter the pairing code on the computer, then tap "Allow" on the phone.
 
 - Creating the virtual network adapter needs administrator rights. The program is not code-signed, so Windows may show a warning.
